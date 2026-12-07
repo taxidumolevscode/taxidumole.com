@@ -45,7 +45,7 @@ export default function TypeDeTrajetPage() {
   return (
     <>
       <SeoHead
-        title="Type De Trajet"
+        title="Trajets taxi : gares et aéroport Genève"
         description="Types de trajet Taxi du Môle: aéroport Genève, gares, hôtels, loisirs, longues distances, stations de ski, privé, entreprises et scolaire en Haute-Savoie."
       />
       <AppShell>

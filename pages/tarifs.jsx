@@ -61,7 +61,7 @@ export default function TarifsPage() {
   return (
     <>
       <SeoHead
-        title="Tarifs Taxi"
+        title="Tarifs taxi Haute-Savoie 2026"
         description="Tarifs indicatifs Taxi du Môle pour Genève aéroport, gares, Bonneville, Cluses, Chamonix, Flaine, Megève et stations de Haute-Savoie."
       />
       <AppShell>

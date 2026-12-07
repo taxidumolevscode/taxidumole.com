@@ -25,7 +25,7 @@ export default function SkiTransfertPage() {
   return (
     <>
       <SeoHead
-        title="Ski Transfert"
+        title="Transfert ski Genève et Haute-Savoie"
         description="Ski transfert Taxi du Môle depuis Genève aéroport, Genève gare et la Haute-Savoie vers Chamonix, Flaine, Samoëns, Megève et les stations."
       />
       <AppShell>

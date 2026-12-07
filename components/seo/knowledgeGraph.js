@@ -32,17 +32,6 @@ const serviceAreas = [
 ];
 
 const knowledgeTopics = [
-  "Taxi conventionné CPAM",
-  "Transport médical assis",
-  "Prescription médicale de transport",
-  "Remboursement CPAM",
-  "Affection longue durée ALD",
-  "Transport dialyse",
-  "Transport radiothérapie",
-  "Transport chimiothérapie",
-  "Transport hospitalisation",
-  "Transport rééducation",
-  "Transport scolaire handicap",
   "Transport aéroport Genève",
   "Transfert stations de ski Haute-Savoie",
   "Taxi longue distance",
@@ -50,60 +39,14 @@ const knowledgeTopics = [
   "Taxi Haute-Savoie",
 ];
 
-const hospitalTargets = [
-  "CHAL - Centre Hospitalier Alpes Léman",
-  "Hôpital Privé Pays de Savoie",
-  "Centre Hospitalier Annecy Genevois",
-  "Hôpital Lyon Sud",
-  "Hôpital Édouard Herriot",
-  "Hôpital Louis Pradel",
-  "Hôpital Pierre Wertheimer",
-  "Hôpital de la Croix-Rousse",
-  "CHU Grenoble Alpes",
-  "Centre Léon Bérard",
-  "Centre Orthopédique Santy",
-];
-
-const plannedContentHubs = [
-  { name: "Taxi Conventionné CPAM", path: "/taxi-conventionne-cpam" },
-  { name: "Transport Médical", path: "/transport-medical" },
-  { name: "Transport Aéroport", path: "/transport-aeroport" },
-  { name: "Longues Distances", path: "/longues-distances" },
-  {
-    name: "Transport Scolaire Handicap",
-    path: "/taxi-transport-scolaire-bonneville-haute-savoie-vallee-arve",
-  },
-  { name: "Hôpitaux", path: "/hopitaux" },
-  { name: "Villes Desservies", path: "/villes" },
-  { name: "Guides Transport Médical", path: "/guides" },
-  { name: "Questions Réponses", path: "/questions-reponses" },
-  { name: "Avis Clients", path: "/avis-clients" },
-];
-
 const offerCatalog = [
-  {
-    name: "Transport médical et accompagnement patient",
-    itemListElement: [
-      "Transport médical assis",
-      "Rendez-vous hospitalier",
-      "Dialyse",
-      "Radiothérapie",
-      "Chimiothérapie",
-      "Consultation spécialisée",
-      "Rééducation",
-      "IRM et scanner",
-    ],
-  },
   {
     name: "Transport aéroport et gares",
     itemListElement: [
       "Aéroport de Genève",
-      "Aéroport de Lyon",
-      "Aéroport d'Annecy",
       "Gare de Genève Cornavin",
       "Gare d'Annemasse",
       "Gare de Cluses",
-      "Gare de Bonneville",
     ],
   },
   {
@@ -117,19 +60,15 @@ const offerCatalog = [
       "Megève",
       "Flaine",
       "Annecy",
-      "Lyon",
-      "Grenoble",
       "Genève",
     ],
   },
   {
     name: "Transport organisé",
     itemListElement: [
-      "Transport scolaire handicap",
+      "Transport scolaire",
       "Trajets entreprise",
       "Transport privé",
-      "Transport VIP",
-      "Colis urgents",
       "Trajets réguliers",
     ],
   },
@@ -196,42 +135,10 @@ const businessSchema = {
   },
 };
 
-const knowledgeArchitectureSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "@id": `${siteMeta.siteUrl}/#knowledge-architecture`,
-  name: "Architecture éditoriale Taxi du Môle",
-  description:
-    "Structure technique prévue pour organiser les contenus taxi, transport médical, CPAM, hôpitaux, villes, guides et questions fréquentes en Haute-Savoie.",
-  itemListElement: plannedContentHubs.map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.name,
-    url: absoluteUrl(item.path),
-  })),
-};
-
-const hospitalCoverageSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "@id": `${siteMeta.siteUrl}/#hospital-coverage`,
-  name: "Établissements de santé ciblés pour les contenus transport médical",
-  itemListElement: hospitalTargets.map((name, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "MedicalOrganization",
-      name,
-    },
-  })),
-};
-
 export const baseStructuredData = [
   websiteSchema,
   businessSchema,
   navigationSchema,
-  knowledgeArchitectureSchema,
-  hospitalCoverageSchema,
 ];
 
 export const buildPageSchema = ({ title, description, path = "/", type = "WebPage" }) => ({

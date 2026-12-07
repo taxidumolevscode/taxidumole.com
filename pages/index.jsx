@@ -2,7 +2,6 @@ import SeoHead from '../components/layout/SeoHead';
 import AppShell from '../components/mobility/AppShell';
 import BookingForm from '../components/mobility/BookingForm';
 import JourneyPanel, { ServiceShortcuts } from '../components/mobility/JourneyPanel';
-import { faqContent } from '../components/siteData';
 import {
   baseStructuredData,
   buildBreadcrumbSchema,
@@ -10,34 +9,20 @@ import {
 } from '../components/seo/knowledgeGraph';
 
 export default function Home() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqContent.slice(0, 5).map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <>
       <SeoHead
-        title="Taxi Bonneville Haute-Savoie"
+        title="Taxi à Bonneville en Haute-Savoie"
         description="Taxi du Môle à Bonneville: trajets locaux, transferts aéroport Genève, gares, stations et transport sur réservation en Haute-Savoie."
         structuredData={[
           ...baseStructuredData,
           buildPageSchema({
-            title: "Taxi Bonneville Haute-Savoie",
+            title: "Taxi à Bonneville en Haute-Savoie",
             description:
               "Taxi du Môle à Bonneville: trajets locaux, transferts aéroport Genève, gares, stations et transport sur réservation en Haute-Savoie.",
             path: "/",
           }),
           buildBreadcrumbSchema([{ name: "Accueil", href: "/" }]),
-          faqSchema,
         ]}
       />
       <AppShell hero={
