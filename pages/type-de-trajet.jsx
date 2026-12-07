@@ -35,6 +35,13 @@ const tripTypes = [
     title: "Privé / Entreprises / Scolaire",
     text: "Courses ponctuelles ou régulières pour particuliers, professionnels, collaborateurs, rendez-vous et besoins organisés à l'avance.",
   },
+  {
+    id: "transport-conventionne-cpam-74",
+    image: "/images/audi-break-taxi-side.jpeg",
+    imageAlt: "Taxi du Môle, véhicule noir et jaune pour vos déplacements sur réservation",
+    title: "Transport conventionné CPAM 74",
+    text: "Depuis la Haute-Savoie, transport assis en taxi conventionné vers vos rendez-vous médicaux, consultations et hospitalisations à Grenoble ou à Lyon, avec une prescription médicale de transport (bon de transport). Prise en charge selon les conditions de l'Assurance Maladie et accord préalable lorsque nécessaire, notamment au-delà de 150 km aller. Contactez-nous pour préparer votre trajet et les documents à prévoir.",
+  },
 ];
 
 function tripImageUrl(url, width) {
@@ -65,9 +72,10 @@ export default function TypeDeTrajetPage() {
                   <div className="trip-card-image">
                     <img
                       src={tripImageUrl(trip.image, 768)}
-                      srcSet={[480, 768, 1024].map((width) => `${tripImageUrl(trip.image, width)} ${width}w`).join(", ")}
+                      srcSet={trip.image.startsWith("https://res.cloudinary.com/") ? [480, 768, 1024].map((width) => `${tripImageUrl(trip.image, width)} ${width}w`).join(", ") : undefined}
                       sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1200px) 30vw, 380px"
-                      alt=""
+                      alt={trip.imageAlt || ""}
+                      style={trip.imageAlt ? { objectFit: "contain", background: "#fff" } : undefined}
                       width={1024}
                       height={768}
                       loading="lazy"
