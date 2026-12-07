@@ -2,6 +2,8 @@ import SeoHead from '../components/layout/SeoHead';
 import AppShell from '../components/mobility/AppShell';
 import BookingForm from '../components/mobility/BookingForm';
 import JourneyPanel, { ServiceShortcuts } from '../components/mobility/JourneyPanel';
+import { Phone } from 'lucide-react';
+import { siteMeta } from '../components/siteData';
 import {
   baseStructuredData,
   buildBreadcrumbSchema,
@@ -35,6 +37,14 @@ export default function Home() {
             fetchPriority="high"
           />
           <a href="#preparer-trajet" className="app-hero-scroll">Préparer mon trajet <span aria-hidden="true">↓</span></a>
+          <a
+            href={siteMeta.phoneHref}
+            className="home-contact-call"
+            aria-label={`Contactez-nous : appeler le ${siteMeta.phoneDisplay}`}
+          >
+            <Phone size={28} aria-hidden="true" />
+            <span>Contactez-Nous<strong>{siteMeta.phoneDisplay}</strong></span>
+          </a>
         </section>
       }>
         <div id="preparer-trajet" className="app-home-grid">
@@ -49,6 +59,49 @@ export default function Home() {
         <div className="app-section-heading"><div><p className="app-eyebrow">À CHAQUE ENVIE, SON TRAJET</p><h2>Vous allez aimer prendre la route.</h2></div><span className="app-muted">Bonneville · Genève · Les Alpes</span></div>
         <ServiceShortcuts />
       </AppShell>
+      <style jsx>{`
+        .home-contact-call {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 420px;
+            min-height: 88px;
+            margin: 20px auto 0;
+            padding: 16px;
+            border: 2px solid #d4d4d4;
+            border-radius: 8px;
+            background: #fff;
+            color: #171717;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: 0;
+            text-decoration: none;
+          }
+          .home-contact-call span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+          }
+          .home-contact-call strong {
+            display: block;
+            margin-top: 4px;
+            font-size: 20px;
+            font-weight: 700;
+          }
+          .home-contact-call :global(svg) {
+            flex-shrink: 0;
+            color: #ffb600;
+          }
+          .home-contact-call:hover {
+            background: #f5f5f5;
+          }
+          .home-contact-call:focus-visible {
+            outline: 3px solid #171717;
+            outline-offset: 4px;
+          }
+      `}</style>
     </>
   );
 }
